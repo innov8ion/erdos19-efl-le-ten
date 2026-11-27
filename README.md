@@ -53,6 +53,10 @@ The n = 10 check is heavy: about 23 minutes on a 10-core Apple M4 with 32 GB, wi
 
 To regenerate the data: `python3 gen/gen.py 0 10 gen/data10.json` (about 11 seconds), then `gen/emit.py`, `gen/emit10.py` and `gen/emit10col.py` as used in the Lean headers.
 
+## How to cite
+
+Goldstick, D. I. (2026). *Lean 4 Formalization of the Erdős–Faber–Lovász Conjecture for n ≤ 10 (Erdős Problem #19)*. Zenodo. https://doi.org/10.5281/zenodo.24613497 (all versions; v1.0.0 is https://doi.org/10.5281/zenodo.24613498). See also [`CITATION.cff`](CITATION.cff).
+
 ## Credits and AI use
 
 - **Mathematics:** Neil Hindman (1981); later verifications by Romero and Alonso-Pecina (2014) and Kirchweger, Peitl and Szeider (2023).

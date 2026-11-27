@@ -6,9 +6,11 @@ authors:
   - family-names: "Goldstick"
     given-names: "David I."
     orcid: "https://orcid.org/0009-0000-3722-2887"
+doi: "10.5281/zenodo.24613497"
+repository-code: "https://github.com/innov8ion/erdos19-efl-le-ten"
 license: Apache-2.0
 version: "1.0.0"
-date-released: "2026-11-27"
+date-released: "2026-11-28"
 keywords:
   - "Lean 4"
   - "formal verification"
