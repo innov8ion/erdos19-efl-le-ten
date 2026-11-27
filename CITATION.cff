@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "Lean 4 Formalization of the Erdős–Faber–Lovász Conjecture for n ≤ 10 (Erdős Problem #19)"
+type: software
+authors:
+  - family-names: "Goldstick"
+    given-names: "David I."
+    orcid: "https://orcid.org/0009-0000-3722-2887"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-11-27"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "Erdős–Faber–Lovász conjecture"
+  - "Erdős problems"
+  - "graph colouring"
+  - "linear spaces"
+references:
+  - type: article
+    authors:
+      - family-names: "Hindman"
+        given-names: "Neil"
+    title: "On a conjecture of Erdős, Faber, and Lovász about n-colorings"
+    journal: "Canadian Journal of Mathematics"
+    volume: 33
+    issue: 3
+    start: 563
+    end: 570
+    year: 1981
+    doi: "10.4153/CJM-1981-046-9"
+  - type: conference-paper
+    authors:
+      - family-names: "Kirchweger"
+        given-names: "Markus"
+      - family-names: "Peitl"
+        given-names: "Tomáš"
+      - family-names: "Szeider"
+        given-names: "Stefan"
+    title: "A SAT Solver's Opinion on the Erdős-Faber-Lovász Conjecture"
+    collection-title: "26th International Conference on Theory and Applications of Satisfiability Testing (SAT 2023)"
+    year: 2023
+    doi: "10.4230/LIPIcs.SAT.2023.13"

@@ -1,0 +1,56 @@
+{
+  "upload_type": "software",
+  "title": "Lean 4 Formalization of the Erdős–Faber–Lovász Conjecture for n ≤ 10 (Erdős Problem #19)",
+  "creators": [
+    {
+      "name": "Goldstick, David I.",
+      "orcid": "0009-0000-3722-2887"
+    }
+  ],
+  "description": "<p>A machine-checked Lean 4 proof of the Erdős–Faber–Lovász conjecture (<a href=\"https://www.erdosproblems.com/19\">Erdős Problem #19</a>) for every n ≤ 10: if a graph is the union of n ≤ 10 copies of K<sub>n</sub>, any two sharing at most one vertex, its chromatic number is n.</p>\n<p><strong>What is new.</strong> The mathematics is not new: Hindman (1981) verified the conjecture by computer for these cases, and later work extended the verification to n ≤ 12 (Romero and Alonso-Pecina 2014; Kirchweger, Peitl and Szeider 2023, with SAT proof certificates). As far as we can find, this is the first proof-assistant formalization of the n = 10 case. formal-conjectures and erdosproblems.com state Hindman's result as n &lt; 10.</p>\n<p><strong>Verification.</strong> Builds with Lean v4.33.1, Mathlib v4.33.1 and formal-conjectures 9097e2f (the isitsolved.com checker versions), with no sorry, no native_decide and only the standard axioms propext, Classical.choice and Quot.sound. The proof classifies all 5,250 linear spaces on 10 points with kernel-checked relabelling and colouring certificates.</p>\n<p><strong>Credit and AI use.</strong> The mathematical result is Hindman's. The statement and definitions come from google-deepmind/formal-conjectures. This formalization was produced with Claude (Anthropic) in Claude Code, using the models Claude Fable 5.2 and Claude Opus 5.5, under the direction of David I. Goldstick, who is responsible for this record.</p>",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Erdős problems",
+    "Erdős–Faber–Lovász conjecture",
+    "graph colouring",
+    "linear spaces",
+    "Mathlib"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "relation": "cites",
+      "identifier": "10.4153/CJM-1981-046-9",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.4230/LIPIcs.SAT.2023.13",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "relation": "requires",
+      "identifier": "https://github.com/google-deepmind/formal-conjectures",
+      "resource_type": "software"
+    },
+    {
+      "relation": "requires",
+      "identifier": "https://github.com/leanprover-community/mathlib4",
+      "resource_type": "software"
+    },
+    {
+      "relation": "references",
+      "identifier": "https://www.erdosproblems.com/19",
+      "resource_type": "other"
+    }
+  ],
+  "references": [
+    "Hindman, N. (1981). On a conjecture of Erdős, Faber, and Lovász about n-colorings. Canadian Journal of Mathematics 33(3), 563–570. https://doi.org/10.4153/CJM-1981-046-9",
+    "Romero, D. and Alonso-Pecina, F. (2014). The Erdős–Faber–Lovász conjecture is true for n ≤ 12. Discrete Mathematics, Algorithms and Applications 6(3), 1450039.",
+    "Kirchweger, M., Peitl, T. and Szeider, S. (2023). A SAT Solver's Opinion on the Erdős-Faber-Lovász Conjecture. SAT 2023, LIPIcs 271, 13:1–13:17. https://doi.org/10.4230/LIPIcs.SAT.2023.13",
+    "Bloom, T. F. Erdős Problem #19. Erdős Problems database. https://www.erdosproblems.com/19 (accessed 27 November 2026)",
+    "The mathlib Community (2020). The Lean mathematical library. In Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), 367–381. https://doi.org/10.1145/3372885.3373824"
+  ]
+}

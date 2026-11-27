@@ -1,0 +1,7 @@
+/.lake/
+# Superseded artifacts kept locally only:
+# - Solution.lean is identical to submitted/Solution_lt_ten_accepted_5277fbd20732.lean
+# - gen/data.json is n <= 9 data in the old 48-bit hint format used by that submission
+/Solution.lean
+/gen/data.json
+.DS_Store
