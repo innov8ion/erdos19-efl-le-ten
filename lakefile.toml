@@ -1,11 +1,21 @@
 name = "erdos19"
-defaultTargets = ["Erdos19Lt10"]
+defaultTargets = ["Erdos19LeTen", "Challenge", "Solution"]
 
-# Pinned to exactly what isitsolved.com's checker uses (matches isitsolved-starter).
+[leanOptions]
+autoImplicit = false
+
 [[require]]
-name = "formal_conjectures"
-git = "https://github.com/google-deepmind/formal-conjectures"
-rev = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
-name = "Erdos19Lt10"
+name = "Erdos19LeTen"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
