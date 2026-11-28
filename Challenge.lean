@@ -23,7 +23,7 @@ The theorem names match formal-conjectures (`lt_ten` is stated there; `le_ten` i
 google-deepmind/formal-conjectures#8499).
 -/
 
-public section
+@[expose] public section
 
 namespace Erdos19
 
