@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős–Faber–Lovász conjecture for n ≤ 10 (Erdős Problem #19)"
+  description: >-
+    A Lean 4 proof of the Erdős–Faber–Lovász conjecture for every n ≤ 10: if a graph is the union
+    of n copies of the complete graph Kₙ, any two sharing at most one vertex, then its chromatic
+    number is n. The statements and definitions are those of google-deepmind/formal-conjectures
+    (Erdos19.erdos_19.variants.lt_ten, and le_ten as proposed in formal-conjectures#8499). The
+    lower bound n ≤ χ is immediate from a clique. For the upper bound, each vertex lying in at
+    least two copies is replaced by the set of copies containing it; these sets form a linear
+    family of lines on n points (two lines share at most one point), and a proper n-colouring of
+    the lines extends to an n-colouring of the graph. The proof then classifies all linear
+    families of lines with at least three points on n ≤ 10 points: Lean proves that every such
+    family can be relabelled into an explicit list (5250 families for n = 10, the known number of
+    linear spaces on 10 points), by induction on adding a line of minimal size, and each family
+    in the list, completed by its uncovered pairs, comes with an n-colouring. All relabelling
+    and colouring certificates are checked by the kernel with decide +kernel; nothing produced
+    by the data generator is trusted.
+  authors:
+    - "David I. Goldstick"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "David I. Goldstick"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C65", "05B25"]
+
+sources:
+  - title: "On a conjecture of Erdős, Faber, and Lovász about n-colorings"
+    authors:
+      - "Neil Hindman"
+    id: "doi:10.4153/CJM-1981-046-9"
+    type: "article"
+    location: "Canadian Journal of Mathematics 33 (1981), 563–570"
+    relationship: "independently-proves"
+    note: >-
+      Hindman verified the conjecture by computer whenever the vertices lying in at least three
+      copies meet at most ten copies, which includes n ≤ 10 (p. 569). This formalization proves
+      the n ≤ 10 case by its own kernel-checked classification rather than by formalizing
+      Hindman's split colourings.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The Erdős–Faber–Lovász conjecture is true for n ≤ 12"
+    authors:
+      - "David Romero"
+      - "Federico Alonso-Pecina"
+    id: "doi:10.1142/S1793830914500396"
+    type: "article"
+    location: "Discrete Mathematics, Algorithms and Applications 6(3) (2014), 1450039"
+    relationship: "background"
+    note: "A later computer verification of a larger range."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "A SAT Solver's Opinion on the Erdős-Faber-Lovász Conjecture"
+    authors:
+      - "Markus Kirchweger"
+      - "Tomáš Peitl"
+      - "Stefan Szeider"
+    id: "doi:10.4230/LIPIcs.SAT.2023.13"
+    type: "conference paper"
+    location: "SAT 2023, LIPIcs 271, 13:1–13:17"
+    relationship: "background"
+    note: >-
+      Re-verifies n ≤ 12 with a SAT solver emitting DRAT certificates and states Hindman's result
+      as covering hypergraphs whose large hyperedges span at most 10 vertices (Theorem 5).
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #19"
+    authors:
+      - "Thomas F. Bloom"
+    id: "https://www.erdosproblems.com/19"
+    type: "web page"
+    location: "https://www.erdosproblems.com/19"
+    relationship: "background"
+    note: "Statement and status of the problem."
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/19.lean"
+    relationship: "builds-on"
+    note: >-
+      The definitions EFLConfig and EFLConfig.graph, the theorem statements, and the lemmas
+      le_chromaticNumber and colorable_of_sharedColoring are copied verbatim from this file
+      (Apache-2.0) into Erdos19LeTen/Defs.lean and Challenge.lean.
+  - id: "https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/main/proofs/Erdos19.erdos_19.variants.lt_ten.lean"
+    relationship: "independent"
+    note: >-
+      An earlier, independent Lean proof of the n < 10 statement by certificate checking,
+      merged on 27 November 2026. This formalization was developed without using it.
+
+status:
+  scope: >-
+    Proves formal-conjectures' statements for n < 10 and n ≤ 10 in full: for every vertex type
+    V : Type and every configuration of n ≤ 10 copies of Kₙ as defined there, the chromatic
+    number of the union graph is n. Nothing is claimed for n ≥ 11.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The agent wrote the Lean checker and its soundness proof, the Python generator of the
+        classification data, and the reduction from EFLConfig, compiling locally and iterating on
+        errors and kernel performance.
+      cost:
+        wall_time: "about one day"
+        spend_usd: "subscription-based"
+        hardware: "local machine (Apple M4, 10 cores, 32 GB)"
+      prompting_notes: >-
+        Directed by David I. Goldstick, who asked for a structural proof first; after reading
+        Hindman's paper the approach changed to kernel-checked certificates.
+  spend_usd: "subscription-based"
+  notes: >-
+    The formalization was produced by an AI coding agent under the direction of David I.
+    Goldstick, who is responsible for it. The Lean kernel checks every certificate; the
+    generator's output is untrusted input to the checker.
+
+fidelity:
+  divergences: >-
+    None known. The statements are formal-conjectures' own, quantifying over V : Type.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No independent human review yet. The Challenge restates formal-conjectures' definitions and
+    statements verbatim; the classification counts agree with the known numbers of linear
+    spaces on up to 10 points.
+
+alignment:
+  namespace: "Erdos19"
+  statements:
+    - source: "Hindman (1981), the case n < 10 as stated in formal-conjectures"
+      lean: "Erdos19.erdos_19.variants.lt_ten"
+      module: "Erdos19LeTen.Main"
+      status: "proved"
+      note: "Same statement and name as in formal-conjectures."
+    - source: "Hindman (1981), the case n ≤ 10"
+      lean: "Erdos19.erdos_19.variants.le_ten"
+      module: "Erdos19LeTen.LeTen"
+      status: "proved"
+      note: "The statement proposed for formal-conjectures in google-deepmind/formal-conjectures#8499."
+
+acknowledgements: >-
+  Neil Hindman for the original verification; the formal-conjectures authors for the statement
+  and definitions; the Mathlib community; Palomar's template and Comparator for the packaging.

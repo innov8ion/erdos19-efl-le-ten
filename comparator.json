@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos19.erdos_19.variants.lt_ten",
+    "Erdos19.erdos_19.variants.le_ten"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
