@@ -2,6 +2,8 @@
 
 A machine-checked Lean 4 proof of the [Erdős–Faber–Lovász conjecture](https://www.erdosproblems.com/19) for every n ≤ 10:
 
+**Registered on Palomar** as [PALOMAR-2026-11-28-000067](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000067) (commit `84df1a8`), after `lake comparator` with Lean's kernel and NanoDa and Palomar's automated review of the statements.
+
 > **Theorem.** If a graph G is the union of n ≤ 10 copies of the complete graph Kₙ, any two sharing at most one vertex, then χ(G) = n.
 
 ```lean
