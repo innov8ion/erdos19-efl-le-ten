@@ -53,7 +53,9 @@ lake exe cache get          # fetch prebuilt Mathlib
 ./scripts/verify-comparator.sh   # Linux with bubblewrap: check Solution against Challenge
 ```
 
-Comparator checks that the two theorems in `Solution` prove exactly the statements in `Challenge.lean`, using only `propext`, `Classical.choice` and `Quot.sound`, and replays the proof in Lean's kernel and in the independent NanoDa and con-ron kernels. The sources contain no `sorry` and no `native_decide`.
+Comparator checks that the two theorems in `Solution` prove exactly the statements in `Challenge.lean`, using only `propext`, `Classical.choice` and `Quot.sound`, and replays the proof in Lean's kernel and in the independent NanoDa kernel. The sources contain no `sorry` and no `native_decide`.
+
+In Palomar's mechanical verification, Lean's kernel and NanoDa both accepted the proof. A replay in a third kernel, con-ron, was attempted but timed out and declined, so it is not counted as a completed check.
 
 The n = 10 check is the heavy part: each `Part*.lean` module peaks at about 2 GB. `BATCH` sets how many build at once; lower it on machines with less memory.
 
